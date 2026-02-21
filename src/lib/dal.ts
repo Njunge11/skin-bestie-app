@@ -17,6 +17,14 @@ import { redirect } from "next/navigation";
  */
 
 export const verifySession = cache(async () => {
+  // DEV ONLY: Impersonate a specific user for debugging
+  if (process.env.NODE_ENV === "development" && process.env.DEV_USER_ID) {
+    return {
+      userId: process.env.DEV_USER_ID,
+      user: { id: process.env.DEV_USER_ID, email: "debug@test.com" },
+    };
+  }
+
   const session = await auth();
 
   if (!session?.user?.id) {

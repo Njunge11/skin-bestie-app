@@ -6,6 +6,11 @@ import authConfig from "./auth.config";
 const { auth } = NextAuth(authConfig);
 
 export default auth(async function middleware(request) {
+  // DEV ONLY: Bypass auth for debugging
+  if (process.env.NODE_ENV === "development" && process.env.DEV_USER_ID) {
+    return NextResponse.next();
+  }
+
   const pathname = request.nextUrl.pathname;
 
   // Protected routes - require authentication
